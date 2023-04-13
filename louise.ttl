@@ -1,16 +1,21 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix lrm: <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix spatrem: <http://spacesoftranslation.org/> .
 @prefix nomen: <http://spacesoftranslation.org/ns/nomena/> .
 @prefix person: <http://spacesoftranslation.org/ns/people/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema/> .
 
 # The person named Hans Beppo Wagenseil
-person:1 a crm:E39_Actor .
+person:1 a crm:E39_Actor ;
+         rdf:label "the person named Wagenseil" ;
+         owl:sameAs <https://www.wikidata.org/wiki/Q30133730> .
 
 # A name
 nomen:1 a lrm:F12_Nomen ;
+        rdf:label "the name Hans Beppo Wagenseil" ;
         lrm:R33_has_string "Hans Beppo Wagenseil" .
 
 # A name is associated with a person
@@ -76,7 +81,7 @@ spatrem:ka_1_1m a lrm:F3_Manifestation ;
                                a lrm:F30_Manifestation_Creation ;
                                crm:P4_has_time_span [
                                     a crm:E52_Time_Span ;
-                                    crm:P82_at_some_time_within "1946"^^xsd:date ;
+                                    crm:P82_at_some_time_within "1946"^^xsd:date]] .
 
 # PRESSoo enables one to separate the activities of the magazine
 # editors from both the author's manuscript and the text of the
@@ -85,7 +90,7 @@ spatrem:ka_1_1m a lrm:F3_Manifestation ;
 # editorial activities.
 
 spatrem:ka_1_1ew a lrm:F1_Work ;
-                 rdf:label "the work produced by the editors"
+                 rdf:label "the work produced by the editors" .
 
 spatrem:ka_1_1ee a lrm:F2_Expression ;
                  lrm:R3_realises spatrem:ka_1_1ew .
@@ -93,14 +98,6 @@ spatrem:ka_1_1ee a lrm:F2_Expression ;
 #That expression incorporates the text of the Louise translation.
 spatrem:ka_1_1ee lrm:R75_incorporates spatrem:louise_d .
 
-
-
-                                    ]
-                               ] .
-
-
 spatrem:ka_1_1m lrm:R4_embodies spatrem:ka_1_1e .
 
-
 spatrem:ka_1_1m lrm:R3_embodies spatrem:louise_d .
-
