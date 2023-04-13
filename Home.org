@@ -1,7 +1,7 @@
 * An Example: Louise
 Here are two renditions of the graph representing the publication of Hans Beppo Wagensteil's translation of Somerset Maugham's /Louise/ in the first issue of /Karussell/.
 ** as a visual graph
-[[/Louise_graph.svg][Visualization of the graph of Louise publication]
+[[/Louise_graph.svg]]
 
 ** as RDF
 #+begin_src n3
