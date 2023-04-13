@@ -1,1 +1,1 @@
-Welcome to the SpaTrEM_Database wiki!
+This wiki contains documentation about the project.
