@@ -9,9 +9,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema/> .
 
 # The person named Hans Beppo Wagenseil
-person:1 a crm:E39_Actor ;
-         rdf:label "the person named Wagenseil" ;
-         owl:sameAs <https://www.wikidata.org/wiki/Q30133730> .
+person:wagenseil a crm:E39_Actor ;
+         rdf:label "Hans Beppo Wagenseil" ;
+         lrm:R13_has_appellation person:wagenseil .
 
 # A name
 nomen:1 a lrm:F12_Nomen ;
@@ -19,27 +19,29 @@ nomen:1 a lrm:F12_Nomen ;
         lrm:R33_has_string "Hans Beppo Wagenseil" .
 
 # A name is associated with a person
-nomen:1 lrm:R13i_is_appellation_of person:1 .
+nomen:1 lrm:R13i_is_appellation_of person:wagenseil .
 
 
 # Another person: Somerset Maugham
-person:2 a crm:E39_Actor .
+person:maugham a crm:E39_Actor ;
+         rdf:label "Somerset Maugham" ;
+         lrm:R13_has_appellation person:maugham ;
+         owl:sameAs <https://www.wikidata.org/entity/Q134942> .
 
 nomen:2 a lrm:F12_Nomen ;
         lrm:R33_has_string "Somerset Maugham" .
 
-nomen:2 lrm:R13i_is_appellation_of person:2 .
+nomen:2 lrm:R13i_is_appellation_of person:maugham .
 
 
 # The text of Maugham's 'Louise'. It was
 # composed by the person named Maugham through
 # an anonymous act of creation.
 spatrem:louise_e a lrm:F2_Expression ;
-          lrm:R17i_was_created_by [
-                   a lrm:F28_Expression_Creation ;
-                   crm:P14i_carried_out_by person:1
-                   ] .
+          lrm:R17i_was_created_by spatrem:creation2 .
 
+spatrem:creation2 a lrm:F28_Expression_Creation ;
+                   crm:P14i_carried_out_by person:maugham .
 
 # The text of Wagenseil's translation. It was
 # composed by the person named Wagenseil through
@@ -47,10 +49,10 @@ spatrem:louise_e a lrm:F2_Expression ;
 # web to identify the German language.
 spatrem:louise_d a lrm:F2_Expression ;
           crm:E33_has_language <http://id.loc.gov/vocabulary/iso639-2/ger> ;
-          lrm:R17i_was_created_by [
-                   a lrm:F28_Expression_Creation ;
-                   crm:P14i_carried_out_by person:2
-                   ] .
+          lrm:R17i_was_created_by spatrem:creation1 .
+
+spatrem:creation1 a lrm:F28_Expression_Creation ;
+                  crm:P14i_carried_out_by person:wagenseil .
 
 # Asserting louise_d is a translation of louise_e.
 spatrem:louise_d crm:P73i_is_translation_of spatrem:louise_e .
@@ -59,15 +61,22 @@ spatrem:louise_d crm:P73i_is_translation_of spatrem:louise_e .
 
 # The magazine is a serial work
 spatrem:karussell a lrm:F18_Serial_Work ;
-                  rdf:label "The Magazine Karussell" .
+                  rdf:label "The Magazine Karussell" ;
+                  owl:sameAs <https://www.wikidata.org/entity/Q30133730> .
 
-spatrem:karussell lrm:R67_has_part spatrem:ka_1_1w .
+spatrem:karussell lrm:R10_has_member spatrem:ka_1_1 .
 
 # The published work that is the first issue of Karussell.
 # This is what we usually mean when we say "the first issue
 # of Karussell."
+
+spatrem:ka_1_1 a lrm:F1_Work ;
+               lrm:R10_has_member spatrem:ka_1_1pw ;
+               lrm:R10_has_member spatrem:ka_1_1ew .
+
 spatrem:ka_1_1pw a lrm:F1_Work ;
                  rdf:label "Karussell 1.1" .
+                 
 
 # There is an expression that realizes it.  This is
 # "the text of Karussell 1.1". It incorporates the
@@ -76,12 +85,14 @@ spatrem:ka_1_1pe a lrm:F2_Expression ;
                 lrm:R3_realises spatrem:ka_1_1pw ;
                 lrm:R75_incorporates spatrem:ka_1_1ee .
 
+spatrem:creation3 a lrm:F30_Manifestation_Creation ;
+                  crm:P4_has_time_span spatrem:timespan1 .
+
+spatrem:timespan1 a crm:E52_Time_Span ;
+                  crm:P82_at_some_time_within "1946"^^xsd:date .
+
 spatrem:ka_1_1m a lrm:F3_Manifestation ;
-                lrm:R24i_was_created_through [
-                               a lrm:F30_Manifestation_Creation ;
-                               crm:P4_has_time_span [
-                                    a crm:E52_Time_Span ;
-                                    crm:P82_at_some_time_within "1946"^^xsd:date]] .
+                lrm:R24i_was_created_through spatrem:creation3 .
 
 # PRESSoo enables one to separate the activities of the magazine
 # editors from both the author's manuscript and the text of the
