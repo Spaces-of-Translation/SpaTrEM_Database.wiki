@@ -1,0 +1,17 @@
+* SpaTrEM Ontology
+SpaTrEM uses the CIDOC family of ontologies to model its domain.  The complexity of these models can be daunting, but they provide several advantages:
+
+1. They enable subtle expressions of conceptual and temporal relationships among sophisticated objects or classes.  Nuance is a hindrance in library cataloging, but it is important in research.
+
+2. They are international standards, so the work of SpaTrEM can incorporate and be incorporated into other work (with caveats).
+
+** FRBRoo to LRMoo: A Brief History
+TK
+
+** SpaTrEM's Domain
+*** Writers
+
+*** Publications
+**** Texts
+**** Serials
+
