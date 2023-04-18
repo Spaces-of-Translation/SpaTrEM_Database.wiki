@@ -34,28 +34,36 @@ nomen:2 a lrm:F12_Nomen ;
 nomen:2 lrm:R13i_is_appellation_of person:maugham .
 
 
-# The text of Maugham's 'Louise'. It was
-# composed by the person named Maugham through
-# an anonymous act of creation.
-spatrem:louise_e a lrm:F2_Expression ;
-          lrm:R17i_was_created_by spatrem:creation2 .
+# The abstract work "Louise".  The orginal work in Engish
+# and the German translation are both members of this
+# abstract work.
+spatrem:louise_work a lrm:F1_Work .
 
-spatrem:creation2 a lrm:F28_Expression_Creation ;
+spatrem:louise_eng_work a lrm:F1_Work ;
+                        lrm:R10i_is_member_of spatrem:louise_work .
+                        
+spatrem:louise_ger_work a lrm:F1_Work ;
+                        lrm:R10i_is_member_of spatrem:louise_work .
+
+
+# The text of Maugham's 'Louise'.
+spatrem:louise_eng_expr a lrm:F2_Expression ;
+          lrm:R17i_was_created_by spatrem:creation_maugham .
+
+
+spatrem:creation_maugham a lrm:F28_Expression_Creation ;
                    crm:P14i_carried_out_by person:maugham .
 
-# The text of Wagenseil's translation. It was
-# composed by the person named Wagenseil through
-# an anonymous act of creation. We use the semantic
-# web to identify the German language.
-spatrem:louise_d a lrm:F2_Expression ;
+# The text of Wagenseil's translation.
+spatrem:louise_ger_expr a lrm:F2_Expression ;
           crm:E33_has_language <http://id.loc.gov/vocabulary/iso639-2/ger> ;
-          lrm:R17i_was_created_by spatrem:creation1 .
+          lrm:R17i_was_created_by spatrem:creation_wagenseil .
 
-spatrem:creation1 a lrm:F28_Expression_Creation ;
+spatrem:creation_wagenseil a lrm:F28_Expression_Creation ;
                   crm:P14i_carried_out_by person:wagenseil .
 
 # Asserting louise_d is a translation of louise_e.
-spatrem:louise_d crm:P73i_is_translation_of spatrem:louise_e .
+spatrem:louise_ger_expr crm:P73i_is_translation_of spatrem:louise_eng_expr .
 
 # Representing the magazine
 
@@ -64,35 +72,16 @@ spatrem:karussell a lrm:F18_Serial_Work ;
                   rdf:label "The Magazine Karussell" ;
                   owl:sameAs <https://www.wikidata.org/entity/Q30133730> .
 
-spatrem:karussell lrm:R10_has_member spatrem:ka_1_1 .
+spatrem:karussell lrm:R67_has_part spatrem:ka_1_1 .
 
 # The published work that is the first issue of Karussell.
 # This is what we usually mean when we say "the first issue
 # of Karussell."
 
 spatrem:ka_1_1 a lrm:F1_Work ;
-               lrm:R10_has_member spatrem:ka_1_1pw ;
-               lrm:R10_has_member spatrem:ka_1_1ew .
+               lrm:R10_has_member spatrem:ka_1_1pub_work ;
+               lrm:R10_has_member spatrem:ka_1_1editor_work .
 
-spatrem:ka_1_1pw a lrm:F1_Work ;
-                 rdf:label "Karussell 1.1" .
-                 
-
-# There is an expression that realizes it.  This is
-# "the text of Karussell 1.1". It incorporates the
-# editor's text.
-spatrem:ka_1_1pe a lrm:F2_Expression ;
-                lrm:R3_realises spatrem:ka_1_1pw ;
-                lrm:R75_incorporates spatrem:ka_1_1ee .
-
-spatrem:creation3 a lrm:F30_Manifestation_Creation ;
-                  crm:P4_has_time_span spatrem:timespan1 .
-
-spatrem:timespan1 a crm:E52_Time_Span ;
-                  crm:P82_at_some_time_within "1946"^^xsd:date .
-
-spatrem:ka_1_1m a lrm:F3_Manifestation ;
-                lrm:R24i_was_created_through spatrem:creation3 .
 
 # PRESSoo enables one to separate the activities of the magazine
 # editors from both the author's manuscript and the text of the
@@ -100,15 +89,36 @@ spatrem:ka_1_1m a lrm:F3_Manifestation ;
 # layer at the moment, but keeping it allows one to talk about
 # editorial activities.
 
-spatrem:ka_1_1ew a lrm:F1_Work ;
+spatrem:ka_1_1editor_work a lrm:F1_Work ;
                  rdf:label "the work produced by the editors" .
 
-spatrem:ka_1_1ee a lrm:F2_Expression ;
-                 lrm:R3_realises spatrem:ka_1_1ew .
+spatrem:ka_1_1editor_expr a lrm:F2_Expression ;
+                 lrm:R3_realises spatrem:ka_1_1editor_work .
 
 #That expression incorporates the text of the Louise translation.
-spatrem:ka_1_1ee lrm:R75_incorporates spatrem:louise_d .
+spatrem:ka_1_1editor_expr lrm:R5_has_component spatrem:louise_ger_expr .
 
-spatrem:ka_1_1m lrm:R4_embodies spatrem:ka_1_1e .
 
-spatrem:ka_1_1m lrm:R3_embodies spatrem:louise_d .
+
+spatrem:ka_1_1pub_work a lrm:F1_Work ;
+                 rdf:label "Karussell 1.1" ;
+                 lrm:R3i_is_realised_in spatrem:ka_1_1_pub_expr .
+
+spatrem:ka_1_1pub_expr a lrm:F2_Expression ;
+                lrm:R3_realises spatrem:ka_1_1pub_work ;
+                lrm:R75_incorporates spatrem:ka_1_1editor_expr .
+
+# Manifestations are associated with temporal activities, allowing
+# us to assign a date of publication
+
+spatrem:creation3 a lrm:F30_Manifestation_Creation ;
+                  crm:P4_has_time_span spatrem:timespan1 .
+
+spatrem:timespan1 a crm:E52_Time_Span ;
+                  crm:P82_at_some_time_within "1946"^^xsd:date .
+
+spatrem:ka_1_1manifestation a lrm:F3_Manifestation ;
+                lrm:R24i_was_created_through spatrem:creation3 .
+
+spatrem:ka_1_1manifestation lrm:R4_embodies spatrem:ka_1_1pub_expr .
+
