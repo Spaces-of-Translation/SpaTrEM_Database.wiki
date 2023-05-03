@@ -1,0 +1,44 @@
+* Possible questions, topics, themes to investigate in our database
+
+** Which languages are translated the most in our corpus overall?
+And then which languages are translated the most in each language area? And which in each magazine?
+
+** Following on: can we delimit the questions overall by date?
+E.g. which languages are translated in magazine X between 1950-55?
+
+** Another version of the above: what is translated from Hungarian between 1950-55?
+What is translated from Hungarian between 1950-55 in magazine X?
+
+** List all the translators who are nationality X? e.g. all Polish translators
+
+** What are the most popular genres translated in the corpus overall?
+Which in each language area? Which in each magazine?
+
+** Which translators do the most translations from language X across the corpus/language area/magazine?
+E.g. who does the most translations from Polish in the magazine Encounter?  And then refined: between the years 1950-55?
+
+** Which translators works across the most (and least) magazines and genres?
+
+** Which translators are working in multiple languages?
+
+** What are most popular nationalities for our translators?
+How might we map them by place of birth? (not sure this is a database query but one for data visualisation?)
+
+** What percentage of translators are anonymous for the corpus overall and then for each language area and for each magazine?
+And for each genre? (we’ve listed Anon for all translations where we can’t determine who did the work).
+
+** What is the gender breakdown of our translators in the corpus overall and then in each language area and in each magazine?
+
+** What age are our translators when working on the magazines in our corpus?
+Do they therefore primarily belong to a generation born before WW1 or one born during and after it?
+
+(Hmm. This might a tricky one? The first part of the question looks easier to find values for – second part looks more interpretive to me)
+
+** What patterns can we discern for the volume and type of translation work temporally across our corpus?
+E.g. are there years when more translations appear in the corpus or individual magazines? Are there patterns for the type of translation works that can be temporally mapped ? e.g. do we get a rise in Polish texts being translated in one year? Or a fall in French translations in another year?  (Again, looks less like a database query to me)
+
+** Which are the most frequently translated authors?
+In each magazine, in the corpus overall, in each language area.  Then: who are the most frequently translated poets, fiction etc. using the genre tag?
+
+** Are there any translators who are themselves translated authors?
+Are there authors who translate their own work?  (Not sure this is a database question)
