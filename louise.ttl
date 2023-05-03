@@ -10,12 +10,12 @@
 
 # The person named Hans Beppo Wagenseil
 person:wagenseil a crm:E39_Actor ;
-         rdf:label "Hans Beppo Wagenseil" ;
+         rdfs:label "Hans Beppo Wagenseil" ;
          lrm:R13_has_appellation person:wagenseil .
 
 # A name
 nomen:1 a lrm:F12_Nomen ;
-        rdf:label "the name Hans Beppo Wagenseil" ;
+        rdfs:label "the name Hans Beppo Wagenseil" ;
         lrm:R33_has_string "Hans Beppo Wagenseil" .
 
 # A name is associated with a person
@@ -24,7 +24,7 @@ nomen:1 lrm:R13i_is_appellation_of person:wagenseil .
 
 # Another person: Somerset Maugham
 person:maugham a crm:E39_Actor ;
-         rdf:label "Somerset Maugham" ;
+         rdfs:label "Somerset Maugham" ;
          lrm:R13_has_appellation person:maugham ;
          owl:sameAs <https://www.wikidata.org/entity/Q134942> .
 
@@ -69,7 +69,7 @@ spatrem:louise_ger_expr crm:P73i_is_translation_of spatrem:louise_eng_expr .
 
 # The magazine is a serial work
 spatrem:karussell a lrm:F18_Serial_Work ;
-                  rdf:label "The Magazine Karussell" ;
+                  rdfs:label "The Magazine Karussell" ;
                   owl:sameAs <https://www.wikidata.org/entity/Q30133730> .
 
 spatrem:karussell lrm:R67_has_part spatrem:ka_1_1 .
@@ -90,7 +90,7 @@ spatrem:ka_1_1 a lrm:F1_Work ;
 # editorial activities.
 
 spatrem:ka_1_1editor_work a lrm:F1_Work ;
-                 rdf:label "the work produced by the editors" .
+                 rdfs:label "the work produced by the editors" .
 
 spatrem:ka_1_1editor_expr a lrm:F2_Expression ;
                  lrm:R3_realises spatrem:ka_1_1editor_work .
@@ -101,7 +101,7 @@ spatrem:ka_1_1editor_expr lrm:R5_has_component spatrem:louise_ger_expr .
 
 
 spatrem:ka_1_1pub_work a lrm:F1_Work ;
-                 rdf:label "Karussell 1.1" ;
+                 rdfs:label "Karussell 1.1" ;
                  lrm:R3i_is_realised_in spatrem:ka_1_1_pub_expr .
 
 spatrem:ka_1_1pub_expr a lrm:F2_Expression ;
