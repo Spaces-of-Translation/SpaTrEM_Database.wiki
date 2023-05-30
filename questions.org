@@ -1,10 +1,59 @@
 * Possible questions, topics, themes to investigate in our database
 
+** Languages and Translations
+
+
 ** Which languages are translated the most in our corpus overall?
-And then which languages are translated the most in each language area? And which in each magazine?
+
+#+begin_src sparql
+  PREFIX lrm: <http://iflastandards.info/ns/lrm/lrmer/>
+  PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+  SELECT distinct (?TL as ?translation_language) (?SL as ?source_language) (count(?SL) as ?count)
+  where {
+      ?translation lrm:R17i_was_created_by ?creation .
+      ?creation lrm:P2_has_type "translation" .
+      ?translation crm:P72i_has_language ?TL .
+      ?translation lrm:R76i_is_derivative_of ?original .
+      ?original crm:P72i_has_language ?SL .
+  } 
+  group by ?SL ?TL
+  order by desc(?count)
+  limit 100 
+#+end_src
+
+#+RESULT: 
+#+ATTR_HTML: :border 2 :rules all :frame border
+| translation language                         | source language                                 | count |
+|----------------------------------------------+-------------------------------------------------+-------|
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/EN-BE |    13 |
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/EN-AE |    11 |
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/RU    |     7 |
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/FR    |     3 |
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/DAN   |     1 |
+| http://spacesoftranslation.org/ns/spatrem/DE | http://spacesoftranslation.org/ns/spatrem/UKR   |     1 |
+
+
 
 ** Following on: can we delimit the questions overall by date?
 E.g. which languages are translated in magazine X between 1950-55?
+
+#+begin_src sparql
+  PREFIX lrm: <http://iflastandards.info/ns/lrm/lrmer/>
+  PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+  prefix ofn: <http://www.ontotext.com/sparql/functions/>
+  SELECT ?m ?year
+  where {
+    ?mc crm:P4_has_time_span ?span .
+    ?m lrm:R24i_was_created_by ?mc .
+    ?span lrm:P82_at_some_time_within ?duration
+    bind(ofn:years-from-duration(?duration) as ?year)
+    filter(?year > "1946"^^xsd:long)
+    filter(?year < "1950"^^xsd:long).
+  }
+#+end_src
+
 
 ** Another version of the above: what is translated from Hungarian between 1950-55?
 What is translated from Hungarian between 1950-55 in magazine X?
